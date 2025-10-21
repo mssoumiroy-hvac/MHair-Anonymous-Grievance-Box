@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonymous Grievance Box</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 flex items-center justify-center min-h-screen">
+
+    <div class="container mx-auto p-4 max-w-lg">
+        <!-- Main View Container -->
+        <div id="app">
+
+            <!-- Submission View -->
+            <div id="submission-view">
+                <div class="bg-white p-8 rounded-xl shadow-md w-full">
+                    <img src="data:image/jpeg;base64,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" alt="Company Logo" class="h-16 mx-auto mb-6">
+                    <h1 class="text-2xl font-bold text-center mb-2">Anonymous Grievance Box</h1>
+                    <p class="text-center text-gray-500 mb-6">Your voice matters. Share your concerns anonymously.</p>
+                    
+                    <form id="grievance-form" novalidate>
+                        <label for="grievance-text" class="block text-sm font-medium text-gray-700 mb-2">Your Grievance:</label>
+                        <textarea id="grievance-text" rows="8" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="Please describe your grievance in detail here. Your submission is completely anonymous."></textarea>
+                        <button type="submit" id="submit-btn" class="mt-6 w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-300 ease-in-out flex items-center justify-center">
+                            <span id="submit-text">Submit Anonymously</span>
+                            <svg id="submit-spinner" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                         <p id="error-message" class="text-red-500 text-sm mt-2 text-center hidden"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-gray-900 bg-opacity-60 flex items-center justify-center p-4 hidden transition-opacity duration-300">
+        <div class="bg-white rounded-lg p-8 shadow-2xl max-w-sm text-center transform scale-95 transition-transform duration-300">
+             <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 mb-4">
+                <svg class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <h3 class="text-lg font-medium text-gray-900">Success!</h3>
+            <p class="mt-2 text-sm text-gray-600">Your grievance has been received. Thank you for speaking up!</p>
+            <button id="close-modal-btn" class="mt-6 w-full bg-indigo-600 text-white font-bold py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                Close
+            </button>
+        </div>
+    </div>
+
+
+    <script>
+        // DOM Elements
+        const grievanceForm = document.getElementById('grievance-form');
+        const grievanceText = document.getElementById('grievance-text');
+        const successModal = document.getElementById('success-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitText = document.getElementById('submit-text');
+        const submitSpinner = document.getElementById('submit-spinner');
+        const errorMessage = document.getElementById('error-message');
+
+        // --- Form Submission ---
+        grievanceForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const text = grievanceText.value.trim();
+            
+            // --- User Instructions: Replace with your Google Apps Script URL ---
+            // Follow the setup guide to get your URL and paste it here.
+            const googleAppScriptUrl = 'https://script.google.com/macros/s/AKfycbxgVvqWM4JUqYTyqncbgYi73efkuUJDDbDpvQLvCwC2FoJKG8phW1Mg-iKxsqKtNYC8sg/exec';
+            // ----------------------------------------------------------------
+
+            // Clear previous errors
+            errorMessage.classList.add('hidden');
+            grievanceText.classList.remove('border-red-500', 'ring-red-500');
+
+            // Validation
+            if (!text) {
+                grievanceText.classList.add('border-red-500', 'ring-red-500');
+                setTimeout(() => grievanceText.classList.remove('border-red-500', 'ring-red-500'), 2000);
+                return;
+            }
+             if (googleAppScriptUrl === 'https://script.google.com/macros/s/AKfycby6PK8hJWX06qAbI5T3tnRgMXqOrP0MY-qVwT27dFbP6z-3OeJK0IH8DfmEqG4G9kQF/exec') {
+                errorMessage.textContent = 'Setup is incomplete. The form is not connected to a data source.';
+                errorMessage.classList.remove('hidden');
+                return;
+            }
+
+            // Show loading state
+            submitText.classList.add('hidden');
+            submitSpinner.classList.remove('hidden');
+            submitBtn.disabled = true;
+
+            try {
+                // We use 'no-cors' mode because Google Apps Script web apps have limitations
+                // on cross-origin requests. This means we send the data but can't read the response.
+                // We will assume the submission was successful if no network error occurs.
+                await fetch(googleAppScriptUrl, {
+                    method: 'POST',
+                    mode: 'no-cors', 
+                    cache: 'no-cache',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    redirect: 'follow',
+                    body: JSON.stringify({ grievance: text }),
+                });
+                
+                grievanceText.value = '';
+                showSuccessModal();
+
+            } catch (error) {
+                console.error("Error submitting to Google Sheet: ", error);
+                errorMessage.textContent = 'There was an error submitting your grievance. Please try again.';
+                errorMessage.classList.remove('hidden');
+            } finally {
+                // Hide loading state
+                submitText.classList.remove('hidden');
+                submitSpinner.classList.add('hidden');
+                submitBtn.disabled = false;
+            }
+        });
+        
+        // --- Modal Logic ---
+        const showSuccessModal = () => {
+            successModal.classList.remove('hidden');
+            setTimeout(() => {
+                successModal.querySelector('div').classList.remove('scale-95');
+            }, 10);
+        };
+        
+        const hideSuccessModal = () => {
+             successModal.querySelector('div').classList.add('scale-95');
+             setTimeout(() => {
+                successModal.classList.add('hidden');
+             }, 300);
+        };
+
+        closeModalBtn.addEventListener('click', hideSuccessModal);
+        successModal.addEventListener('click', (e) => {
+            if(e.target === successModal) {
+                hideSuccessModal();
+            }
+        });
+    </script>
+</body>
+</html>
+
